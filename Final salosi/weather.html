@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Salosi TV - Weather Forecast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#e11d48',
+                        dark: '#1f2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .breaking-news {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { background-color: #e11d48; }
+            50% { background-color: #f43f5e; }
+            100% { background-color: #e11d48; }
+        }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="breaking-news text-white py-2 px-4 text-center">
+        <div class="container mx-auto flex items-center">
+            <span class="font-bold mr-3">BREAKING:</span>
+            <div class="marquee">
+                <span>Local community center receives major funding for renovations - Mayor to make announcement at 5 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center justify-between w-full md:w-auto mb-4 md:mb-0">
+                    <a href="index.html" class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-3">
+                            <img src="salosi-removebg-preview.png" alt="Salosi TV Logo" class="w-8 h-8">
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-dark">Salosi TV</h1>
+                            <p class="text-sm text-gray-600">Your Community News Source</p>
+                        </div>
+                    </a>
+                    <button class="md:hidden text-dark" id="mobile-menu-button">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-8">
+                        <li><a href="index.html" class="text-dark hover:text-primary font-medium">Home</a></li>
+                        <li><a href="News.html" class="text-dark hover:text-primary font-medium">News</a></li>
+                        <li><a href="weather.html" class="text-primary font-medium">Weather</a></li>
+                        <li><a href="sports.html" class="text-dark hover:text-primary font-medium">Sports</a></li>
+                        <li><a href="community.html" class="text-dark hover:text-primary font-medium">Community</a></li>
+                        <li><a href="contact.html" class="text-dark hover:text-primary font-medium">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu fixed inset-0 bg-white z-50 p-6 md:hidden" id="mobile-menu">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white mr-3">
+                     <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyIDEySDIgTTEyIDIyVjIiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjwvc3ZnPg==" alt="Salosi TV Logo" class="w-6 h-6">
+                </div>
+                <div><h1 class="text-xl font-bold text-dark">Salosi TV</h1></div>
+            </div>
+            <button class="text-dark" id="close-mobile-menu"><i class="fas fa-times text-2xl"></i></button>
+        </div>
+        <nav>
+            <ul class="space-y-6">
+                <li><a href="index.html" class="text-dark text-xl font-medium">Home</a></li>
+                <li><a href="news.html" class="text-dark text-xl font-medium">News</a></li>
+                <li><a href="weather.html" class="text-primary text-xl font-medium">Weather</a></li>
+                <li><a href="sports.html" class="text-dark text-xl font-medium">Sports</a></li>
+                <li><a href="community.html" class="text-dark text-xl font-medium">Community</a></li>
+                <li><a href="contact.html" class="text-dark text-xl font-medium">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <section class="bg-white py-8">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-dark mb-2">Accra Weather Forecast</h2>
+                <p class="text-gray-600">Your detailed local weather outlook. Last updated: 10:45 AM</p>
+            </div>
+        </section>
+
+        <section class="py-8 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="bg-gradient-to-br from-blue-500 to-primary text-white rounded-xl shadow-lg p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+                        <div class="flex items-center">
+                            <i class="fas fa-cloud-sun text-7xl mr-6"></i>
+                            <div>
+                                <div class="text-6xl font-light">31°C</div>
+                                <div class="text-lg">Partly Cloudy</div>
+                                <div class="text-sm opacity-80">H: 32° / L: 26°</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-x-8 gap-y-4 text-lg">
+                            <div class="flex items-center"><i class="fas fa-temperature-half w-6 mr-2"></i> Feels like: <strong>35°C</strong></div>
+                            <div class="flex items-center"><i class="fas fa-wind w-6 mr-2"></i> Wind: <strong>14 km/h</strong></div>
+                            <div class="flex items-center"><i class="fas fa-tint w-6 mr-2"></i> Humidity: <strong>75%</strong></div>
+                            <div class="flex items-center"><i class="fas fa-sun w-6 mr-2"></i> UV Index: <strong>Very High</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <h3 class="text-2xl font-bold text-dark mb-6 border-l-4 border-primary pl-4">Hourly Forecast</h3>
+                <div class="flex overflow-x-auto space-x-4 pb-4">
+                    <div class="text-center bg-gray-100 rounded-lg p-4 flex-shrink-0 w-28">
+                        <p class="font-semibold">11:00 AM</p>
+                        <i class="fas fa-cloud-sun text-3xl my-3 text-gray-600"></i>
+                        <p class="text-xl font-bold">31°</p>
+                    </div>
+                    <div class="text-center bg-primary text-white rounded-lg p-4 flex-shrink-0 w-28">
+                        <p class="font-semibold">12:00 PM</p>
+                        <i class="fas fa-sun text-3xl my-3 text-yellow-300"></i>
+                        <p class="text-xl font-bold">32°</p>
+                    </div>
+                    <div class="text-center bg-gray-100 rounded-lg p-4 flex-shrink-0 w-28">
+                        <p class="font-semibold">1:00 PM</p>
+                        <i class="fas fa-sun text-3xl my-3 text-yellow-400"></i>
+                        <p class="text-xl font-bold">32°</p>
+                    </div>
+                    <div class="text-center bg-gray-100 rounded-lg p-4 flex-shrink-0 w-28">
+                        <p class="font-semibold">2:00 PM</p>
+                        <i class="fas fa-cloud-showers-heavy text-3xl my-3 text-blue-400"></i>
+                        <p class="text-xl font-bold">30°</p>
+                        <p class="text-xs text-blue-600 font-bold">40%</p>
+                    </div>
+                    <div class="text-center bg-gray-100 rounded-lg p-4 flex-shrink-0 w-28">
+                        <p class="font-semibold">3:00 PM</p>
+                        <i class="fas fa-cloud-sun text-3xl my-3 text-gray-600"></i>
+                        <p class="text-xl font-bold">29°</p>
+                    </div>
+                    <div class="text-center bg-gray-100 rounded-lg p-4 flex-shrink-0 w-28">
+                        <p class="font-semibold">4:00 PM</p>
+                        <i class="fas fa-cloud text-3xl my-3 text-gray-500"></i>
+                        <p class="text-xl font-bold">29°</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-gray-100">
+            <div class="container mx-auto px-4">
+                 <h3 class="text-2xl font-bold text-dark mb-6 border-l-4 border-primary pl-4">7-Day Forecast</h3>
+                 <div class="bg-white rounded-lg shadow-md p-4 divide-y divide-gray-200">
+                    <div class="grid grid-cols-3 md:grid-cols-4 items-center py-3">
+                        <p class="font-bold">Today</p>
+                        <div class="flex items-center justify-center"><i class="fas fa-cloud-sun text-2xl text-gray-600 mr-3"></i><span>Partly Cloudy</span></div>
+                        <div class="hidden md:flex items-center justify-center text-blue-600 font-semibold"><i class="fas fa-tint mr-2"></i>20%</div>
+                        <p class="text-right font-semibold">32° / 26°</p>
+                    </div>
+                     <div class="grid grid-cols-3 md:grid-cols-4 items-center py-3">
+                        <p class="font-bold">Sunday</p>
+                        <div class="flex items-center justify-center"><i class="fas fa-cloud-showers-heavy text-2xl text-blue-500 mr-3"></i><span>Showers</span></div>
+                        <div class="hidden md:flex items-center justify-center text-blue-600 font-semibold"><i class="fas fa-tint mr-2"></i>60%</div>
+                        <p class="text-right font-semibold">30° / 25°</p>
+                    </div>
+                     <div class="grid grid-cols-3 md:grid-cols-4 items-center py-3">
+                        <p class="font-bold">Monday</p>
+                        <div class="flex items-center justify-center"><i class="fas fa-bolt text-2xl text-yellow-500 mr-3"></i><span>Thunderstorm</span></div>
+                        <div class="hidden md:flex items-center justify-center text-blue-600 font-semibold"><i class="fas fa-tint mr-2"></i>80%</div>
+                        <p class="text-right font-semibold">29° / 25°</p>
+                    </div>
+                    <div class="grid grid-cols-3 md:grid-cols-4 items-center py-3">
+                        <p class="font-bold">Tuesday</p>
+                        <div class="flex items-center justify-center"><i class="fas fa-sun text-2xl text-yellow-400 mr-3"></i><span>Sunny</span></div>
+                        <div class="hidden md:flex items-center justify-center text-blue-600 font-semibold"><i class="fas fa-tint mr-2"></i>10%</div>
+                        <p class="text-right font-semibold">32° / 26°</p>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div><h3 class="text-lg font-bold mb-4">About Salosi TV</h3><p class="text-gray-400">Your trusted source for local news, weather, sports, and community events.</p></div>
+                <div><h3 class="text-lg font-bold mb-4">Quick Links</h3><ul class="space-y-2"><li class="text-gray-400 hover:text-white"><a href="index.html">Home</a></li><li class="text-gray-400 hover:text-white"><a href="news.html">News</a></li><li class="text-gray-400 hover:text-white"><a href="sports.html">Sports</a></li><li class="text-gray-400 hover:text-white"><a href="contact.html">Contact</a></li></ul></div>
+                <div><h3 class="text-lg font-bold mb-4">Follow Us</h3><div class="flex space-x-4 text-2xl"><a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a><a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a><a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a><a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a></div></div>
+                <div><h3 class="text-lg font-bold mb-4">Newsletter</h3><p class="text-gray-400 mb-2">Subscribe for daily updates.</p><form class="flex"><input type="email" placeholder="Your email" class="w-full rounded-l-lg p-2 text-dark focus:outline-none"><button class="bg-primary px-4 rounded-r-lg hover:bg-blue-700">Go</button></form></div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-sm">&copy; 2025 Salosi TV. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Mobile menu functionality
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.add('open'));
+            closeMobileMenuButton.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+    </script>
+</body>
+</html>

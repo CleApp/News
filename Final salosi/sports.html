@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports - Eastern Ghana Focus - Salosi TV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#e11d48',
+                        dark: '#1f2937',
+                        krobo: {
+                            green: '#006400',
+                            gold: '#FFD700',
+                            red: '#8B0000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .krobo-pattern {
+            background: linear-gradient(135deg, #006400 25%, transparent 25%) -50px 0,
+                        linear-gradient(225deg, #006400 25%, transparent 25%) -50px 0,
+                        linear-gradient(315deg, #006400 25%, transparent 25%),
+                        linear-gradient(45deg, #006400 25%, transparent 25%);
+            background-size: 100px 100px;
+            background-color: #004d00;
+        }
+        
+        .team-logo {
+            transition: all 0.3s ease;
+        }
+        
+        .team-logo:hover {
+            transform: scale(1.1);
+        }
+                
+        .breaking-news {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { background-color: #e11d48; }
+            50% { background-color: #f43f5e; }
+            100% { background-color: #e11d48; }
+        }
+        
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Breaking news banner -->
+    <div class="breaking-news text-white py-2 px-4 text-center" style="background-color: #e11d48;">
+        <div class="container mx-auto flex items-center">
+            <span class="font-bold mr-3">BREAKING:</span>
+            <div class="marquee">
+                <span>Odumase Krobo United qualifies for regional finals after defeating Koforidua Eagles 2-0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-3">
+                      <img src="salosi-removebg-preview.png" alt="Salosi TV Logo">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-dark">Salosi TV</h1>
+                        <p class="text-sm text-gray-600">Your Community News Source</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-8">
+                        <li><a href="index.html" class="text-dark hover:text-primary font-medium">Home</a></li>
+                        <li><a href="news.html" class="text-dark hover:text-primary font-medium">News</a></li>
+                        <li><a href="weather.html" class="text-dark hover:text-primary font-medium">Weather</a></li>
+                        <li><a href="sports.html" class="text-primary font-medium">Sports</a></li>
+                        <li><a href="community.html" class="text-dark hover:text-primary font-medium">Community</a></li>
+                        <li><a href="contact.html" class="text-dark hover:text-primary font-medium">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700">Subscribe</button>
+                    <button class="md:hidden text-dark">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="bg-white py-8">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-2">Sports - Eastern Ghana Focus</h2>
+            <p class="text-gray-600">Covering the vibrant sports scene in Eastern Ghana, with special focus on Krobo communities</p>
+        </div>
+    </section>
+
+    <!-- Eastern Ghana Sports Spotlight -->
+    <section class="py-8 krobo-pattern text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Eastern Ghana Sports Spotlight</h2>
+                <p class="text-xl mb-6">Celebrating the athletic talent and sporting achievements from the Eastern Region</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <p class="text-3xl font-bold">16+</p>
+                        <p class="text-sm">Local Teams</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <p class="text-3xl font-bold">5</p>
+                        <p class="text-sm">Major Tournaments</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <p class="text-3xl font-bold">24</p>
+                        <p class="text-sm">Athletes Supported</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <p class="text-3xl font-bold">3</p>
+                        <p class="text-sm">Regional Titles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Filter -->
+    <section class="bg-gray-100 py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap items-center justify-between">
+                <div class="flex flex-wrap gap-2 mb-4 md:mb-0">
+                    <button class="bg-primary text-white px-4 py-2 rounded">All Sports</button>
+                    <button class="bg-white text-dark px-4 py-2 rounded hover:bg-gray-200">Football</button>
+                    <button class="bg-white text-dark px-4 py-2 rounded hover:bg-gray-200">Basketball</button>
+                    <button class="bg-white text-dark px-4 py-2 rounded hover:bg-gray-200">Athletics</button>
+                    <button class="bg-white text-dark px-4 py-2 rounded hover:bg-gray-200">Volleyball</button>
+                    <button class="bg-white text-dark px-4 py-2 rounded hover:bg-gray-200">Traditional Sports</button>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" placeholder="Search sports news..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Krobo Sports Focus -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-krobo-green pl-4">Krobo Sports Focus</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-krobo-green text-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-4">Krobo United FC</h3>
+                        <p class="mb-4">The pride of Manya Krobo, competing in the Eastern Regional Football League with a rich history of developing young talent.</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm">Next Match:</p>
+                                <p class="font-bold">vs. Koforidua City</p>
+                                <p class="text-sm">Saturday, June 18 • 3:00 PM</p>
+                            </div>
+                            <button class="bg-krobo-gold text-krobo-green px-4 py-2 rounded font-bold hover:bg-yellow-300">Get Tickets</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-krobo-red text-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-4">Krobo Warriors Basketball</h3>
+                        <p class="mb-4">The premier basketball team representing the Krobo people in the National Community Basketball League.</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm">Next Game:</p>
+                                <p class="font-bold">vs. Accra Panthers</p>
+                                <p class="text-sm">Sunday, June 19 • 5:00 PM</p>
+                            </div>
+                            <button class="bg-white text-krobo-red px-4 py-2 rounded font-bold hover:bg-gray-100">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured Sports News -->
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-primary pl-4">Featured Sports News</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News card 1 -->
+                <div class="news-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 bg-gray-300 relative">
+                        <div class="absolute top-4 left-4 bg-krobo-green text-white text-sm px-3 py-1 rounded">FOOTBALL</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Odumase Krobo United Wins Regional Championship</h3>
+                        <p class="text-gray-600 mb-4">The local team secured their place in the national tournament with a stunning 3-1 victory over rivals.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 1 day ago</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="far fa-user mr-1"></i> Kwame Osei</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News card 2 -->
+                <div class="news-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 bg-gray-300 relative">
+                        <div class="absolute top-4 left-4 bg-krobo-red text-white text-sm px-3 py-1 rounded">BASKETBALL</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Krobo Youth Basketball Tournament Announced</h3>
+                        <p class="text-gray-600 mb-4">Annual tournament returns with expanded categories and cash prizes for winning teams.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 2 days ago</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="far fa-user mr-1"></i> Ama Mensah</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News card 3 -->
+                <div class="news-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 bg-gray-300 relative">
+                        <div class="absolute top-4 left-4 bg-primary text-white text-sm px-3 py-1 rounded">ATHLETICS</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Local Runner Qualifies for National Championships</h3>
+                        <p class="text-gray-600 mb-4">Sarah Tetteh from Somanya sets new regional record in 5000m event.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 3 days ago</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="far fa-user mr-1"></i> Kofi Ansah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eastern Region Teams -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-krobo-green pl-4">Eastern Region Teams</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-4 text-center team-logo">
+                    <div class="w-16 h-16 mx-auto bg-krobo-green rounded-full flex items-center justify-center text-white mb-3">
+                        <span class="font-bold">OKU</span>
+                    </div>
+                    <h3 class="font-bold">Odumase Krobo United</h3>
+                    <p class="text-sm text-gray-600">Football</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-4 text-center team-logo">
+                    <div class="w-16 h-16 mx-auto bg-krobo-red rounded-full flex items-center justify-center text-white mb-3">
+                        <span class="font-bold">KW</span>
+                    </div>
+                    <h3 class="font-bold">Krobo Warriors</h3>
+                    <p class="text-sm text-gray-600">Basketball</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-4 text-center team-logo">
+                    <div class="w-16 h-16 mx-auto bg-blue-600 rounded-full flex items-center justify-center text-white mb-3">
+                        <span class="font-bold">SVC</span>
+                    </div>
+                    <h3 class="font-bold">Somanya Volleyball Club</h3>
+                    <p class="text-sm text-gray-600">Volleyball</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-4 text-center team-logo">
+                    <div class="w-16 h-16 mx-auto bg-yellow-600 rounded-full flex items-center justify-center text-white mb-3">
+                        <span class="font-bold">KAA</span>
+                    </div>
+                    <h3 class="font-bold">Krobo Athletic Association</h3>
+                    <p class="text-sm text-gray-600">Athletics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-primary pl-4">Upcoming Sports Events</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left rounded-lg overflow-hidden">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="p-4">Date</th>
+                            <th class="p-4">Event</th>
+                            <th class="p-4">Location</th>
+                            <th class="p-4">Category</th>
+                            <th class="p-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-gray-50 even:bg-gray-100">
+                            <td class="p-4 font-medium">June 18, 2023</td>
+                            <td class="p-4">Odumase Krobo United vs. Koforidua City</td>
+                            <td class="p-4">Odumase Krobo Park</td>
+                            <td class="p-4"><span class="bg-krobo-green text-white px-2 py-1 rounded text-xs">Football</span></td>
+                            <td class="p-4"><button class="text-primary hover:underline">Get Tickets</button></td>
+                        </tr>
+                        <tr class="bg-gray-50 even:bg-gray-100">
+                            <td class="p-4 font-medium">June 19, 2023</td>
+                            <td class="p-4">Krobo Warriors vs. Accra Panthers</td>
+                            <td class="p-4">Somanya Community Center</td>
+                            <td class="p-4"><span class="bg-krobo-red text-white px-2 py-1 rounded text-xs">Basketball</span></td>
+                            <td class="p-4"><button class="text-primary hover:underline">Learn More</button></td>
+                        </tr>
+                        <tr class="bg-gray-50 even:bg-gray-100">
+                            <td class="p-4 font-medium">June 24, 2023</td>
+                            <td class="p-4">Eastern Region Athletics Championship</td>
+                            <td class="p-4">Koforidua Sports Stadium</td>
+                            <td class="p-4"><span class="bg-blue-600 text-white px-2 py-1 rounded text-xs">Athletics</span></td>
+                            <td class="p-4"><button class="text-primary hover:underline">Register</button></td>
+                        </tr>
+                        <tr class="bg-gray-50 even:bg-gray-100">
+                            <td class="p-4 font-medium">July 2, 2023</td>
+                            <td class="p-4">Krobo Traditional Wrestling Festival</td>
+                            <td class="p-4">Krobo Traditional Grounds</td>
+                            <td class="p-4"><span class="bg-yellow-600 text-white px-2 py-1 rounded text-xs">Traditional</span></td>
+                            <td class="p-4"><button class="text-primary hover:underline">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter signup -->
+    <section class="py-12 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Stay Updated with Eastern Ghana Sports</h2>
+            <p class="max-w-2xl mx-auto mb-8 opacity-90">Get the latest news, match schedules, and results from teams across Eastern Ghana delivered to your inbox.</p>
+            
+            <form class="max-w-xl mx-auto">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-lg text-dark focus:outline-none focus:ring-2 focus:ring-white">
+                    <button type="submit" class="bg-krobo-green hover:bg-green-800 px-6 py-3 rounded-lg font-medium whitespace-nowrap">Subscribe Now</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Salosi TV</h3>
+                    <p class="opacity-80">Bringing you the latest news, weather, and community stories from around our area since 1985.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="news.html" class="opacity-80 hover:opacity-100">News</a></li>
+                        <li><a href="weather.html" class="opacity-80 hover:opacity-100">Weather</a></li>
+                        <li><a href="sports.html" class="opacity-80 hover:opacity-100">Sports</a></li>
+                        <li><a href="community.html" class="opacity-80 hover:opacity-100">Community</a></li>
+                        <li><a href="contact.html" class="opacity-80 hover:opacity-100">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="opacity-80">Weekdays 5AM-11PM<br>Weekends 6AM-11PM</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+                    <p class="opacity-80 mb-2">123 Broadcast Avenue<br>Springfield, ST 12345</p>
+                    <p class="opacity-80 mb-2">News Desk: (555) 123-NEWS</p>
+                    <p class="opacity-80">Tips: <a href="mailto:tips@localtvreport.com" class="text-primary hover:underline">tips@localtvreport.com</a></p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center text-sm opacity-70">
+                <p>© 2023 Salosi TV. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for mobile menu toggle
+        document.querySelector('.fa-bars').addEventListener('click', function() {
+            alert('Mobile menu would open here. In a full implementation, this would toggle a menu.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local TV Report - Your Community News Source</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="salosi-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#e11d48',
+                        dark: '#1f2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        } 
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .breaking-news {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { background-color: #e11d48; }
+            50% { background-color: #f43f5e; }
+            100% { background-color: #e11d48; }
+        }
+        
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Breaking news banner -->
+    <div class="breaking-news text-white py-2 px-4 text-center">
+        <div class="container mx-auto flex items-center">
+            <span class="font-bold mr-3">BREAKING:</span>
+            <div class="marquee">
+                <span>Local community center receives major funding for renovations - Mayor to make announcement at 5 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-3">
+                      <img src="salosi-removebg-preview.png" alt="">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-dark">Salosi TV </h1>
+                        <p class="text-sm text-gray-600">Your Community News Source</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-8">
+                        <li><a href="index.html" class="text-dark hover:text-primary font-medium">Home</a></li>
+                        <li><a href="News.html" class="text-dark hover:text-primary font-medium">News</a></li>
+                        <li><a href="weather.html" class="text-dark hover:text-primary font-medium">Weather</a></li>
+                        <li><a href="sports.html" class="text-dark hover:text-primary font-medium">Sports</a></li>
+                        <li><a href="community.html" class="text-dark hover:text-primary font-medium">Community</a></li>
+                        <li><a href="contact.html" class="text-dark hover:text-primary font-medium">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700">Subscribe</button>
+                    <button class="md:hidden text-dark">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero section with featured story -->
+    <section class="relative bg-gray-800 text-white">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="container mx-auto px-4 py-24 relative z-10">
+            <span class="bg-secondary text-sm px-3 py-1 rounded-full">FEATURED STORY</span>
+            <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">Local School District Announces New STEM Program</h2>
+            <p class="text-xl mb-8 max-w-2xl">The initiative will provide cutting-edge technology and resources to students across five high schools, preparing them for careers in science and technology fields.</p>
+            <div class="flex flex-wrap gap-4">
+                <button class="bg-primary hover:bg-blue-700 px-6 py-3 rounded-lg font-medium">Watch Report</button>
+                <button class="border border-white hover:bg-white hover:text-dark px-6 py-3 rounded-lg font-medium">Read More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest news section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-primary pl-4">Latest News</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News card 1 -->
+                <div class="news-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 bg-gray-300 relative">
+                        <div class="absolute top-4 left-4 bg-primary text-white text-sm px-3 py-1 rounded">POLITICS</div>
+                        <iframe width="400" height="200" src="https://www.youtube.com/embed/bYbQ9xAiEEI?si=GS8hPiEYepA9dfK1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">City Council Approves New Housing Development</h3>
+                        <p class="text-gray-600 mb-4">After months of debate, the council voted 5-2 to approve the controversial development on the west side.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 2 hours ago</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="far fa-user mr-1"></i> Jane Smith</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News card 2 -->
+                <div class="news-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 bg-gray-300 relative">
+                        <div class="absolute top-4 left-4 bg-secondary text-white text-sm px-3 py-1 rounded">WEATHER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Heat Wave Expected This Weekend</h3>
+                        <p class="text-gray-600 mb-4">Meteorologists warn of record-breaking temperatures. Cooling centers will be open throughout the city.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 4 hours ago</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="far fa-user mr-1"></i> John Weatherby</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- News card 3 -->
+                <div class="news-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-48 bg-gray-300 relative">
+                        <div class="absolute top-4 left-4 bg-green-600 text-white text-sm px-3 py-1 rounded">SPORTS</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Local High School Team Heads to State Finals</h3>
+                        <p class="text-gray-600 mb-4">The Wildcats defeated their rivals in a thrilling overtime match, securing their spot in the championship game.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <span><i class="far fa-clock mr-1"></i> 6 hours ago</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="far fa-user mr-1"></i> Mike Johnson</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-lg font-medium transition duration-300">
+                    View All News Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video section -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-primary pl-4">Featured Reports</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="video-container bg-gray-300 rounded-lg shadow-md">
+                    <!-- Placeholder for video -->
+                    <div class="w-full h-full flex items-center justify-center bg-gray-800 text-white">
+                        <i class="fas fa-play-circle text-5xl opacity-50"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Downtown Revitalization Project: One Year Later</h3>
+                    <p class="text-gray-600 mb-6">Our investigative team looks at the impact of the downtown renewal initiative on local businesses and residents. Has it delivered on its promises?</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <div class="text-primary text-3xl font-bold mb-2">72%</div>
+                            <p class="text-sm">of businesses report increased revenue</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <div class="text-primary text-3xl font-bold mb-2">$15M</div>
+                            <p class="text-sm">invested in infrastructure improvements</p>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-6 bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">
+                        Watch Full Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather widget -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-dark mb-8 border-l-4 border-primary pl-4">Local Weather</h2>
+            
+            <div class="bg-gradient-to-r from-blue-400 to-blue-600 text-white rounded-xl shadow-lg p-6 max-w-2xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-center md:text-left mb-4 md:mb-0">
+                        <h3 class="text-2xl font-bold">Springfield</h3>
+                        <p class="opacity-90">Monday, June 12</p>
+                        <div class="flex items-center justify-center md:justify-start mt-2">
+                            <i class="fas fa-sun text-4xl mr-4"></i>
+                            <span class="text-5xl font-light">78°</span>
+                        </div>
+                        <p class="mt-2">Sunny with clear skies</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <div class="grid grid-cols-4 gap-4 text-center">
+                            <div>
+                                <p class="text-sm">TUE</p>
+                                <i class="fas fa-sun mt-2 mb-1"></i>
+                                <p class="text-sm">82°</p>
+                            </div>
+                            <div>
+                                <p class="text-sm">WED</p>
+                                <i class="fas fa-cloud-sun mt-2 mb-1"></i>
+                                <p class="text-sm">79°</p>
+                            </div>
+                            <div>
+                                <p class="text-sm">THU</p>
+                                <i class="fas fa-cloud-rain mt-2 mb-1"></i>
+                                <p class="text-sm">73°</p>
+                            </div>
+                            <div>
+                                <p class="text-sm">FRI</p>
+                                <i class="fas fa-cloud mt-2 mb-1"></i>
+                                <p class="text-sm">75°</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter signup -->
+    <section class="py-12 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Stay Informed with Our Newsletter</h2>
+            <p class="max-w-2xl mx-auto mb-8 opacity-90">Get the latest local news, weather updates, and community events delivered directly to your inbox every morning.</p>
+            
+            <form class="max-w-xl mx-auto">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-lg text-dark focus:outline-none focus:ring-2 focus:ring-white">
+                    <button type="submit" class="bg-secondary hover:bg-red-700 px-6 py-3 rounded-lg font-medium whitespace-nowrap">Subscribe Now</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Local TV Report</h3>
+                    <p class="opacity-80">Bringing you the latest news, weather, and community stories from around our area since 1985.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="opacity-80 hover:opacity-100">News</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100">Weather</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100">Sports</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100">Traffic</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100">Community Calendar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="opacity-80">Weekdays 5AM-11PM<br>Weekends 6AM-11PM</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+                    <p class="opacity-80 mb-2">123 Broadcast Avenue<br>Springfield, ST 12345</p>
+                    <p class="opacity-80 mb-2">News Desk: (555) 123-NEWS</p>
+                    <p class="opacity-80">Tips: <a href="mailto:tips@localtvreport.com" class="text-primary hover:underline">tips@localtvreport.com</a></p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-6 text-center text-sm opacity-70">
+                <p>© 2023 Local TV Report. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for mobile menu toggle (would be expanded in a real implementation)
+        document.querySelector('.fa-bars').addEventListener('click', function() {
+            alert('Mobile menu would open here. In a full implementation, this would toggle a menu.');
+        });
+    </script>
+</body>
+</html>
